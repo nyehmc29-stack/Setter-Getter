@@ -71,3 +71,4 @@ class Keranjang:
 
     total = self.hitung_total(member)
     print(f"Total Akhir: Rp{total}")
+#
