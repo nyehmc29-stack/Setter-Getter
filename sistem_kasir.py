@@ -1,14 +1,30 @@
 class Produk:
-  def __init__(self, nama, harga, stok):
+  def __init__(self, nama, harga, stok, barang_ilegal=False):
     self.nama = nama
     self.harga = harga
     self.stok = stok
+    self.__barang_ilegal = barang_ilegal
+
+  @property
+  def barang_ilegal(self):  
+    return self.__barang_ilegal
+  
+  @barang_ilegal.setter
+  def barang_ilegal(self, status):
+    if status == True or status == False:
+      self.__barang_ilegal = status
+    else:
+      print("Harus True atau False!")
 
 class Keranjang:
   def __init__(self):
     self.daftar_barang = {}
   
   def tambah_produk(self, produk_baru, jumlah):
+    if produk_baru.barang_ilegal:
+      print(f"{produk_baru.nama} adalah barang ilegal dan tidak bisa dijual!")
+      return
+
     if jumlah > produk_baru.stok:
       print(f"Stok {produk_baru.nama} tidak cukup!")
     elif produk_baru.nama in self.daftar_barang:
@@ -71,4 +87,3 @@ class Keranjang:
 
     total = self.hitung_total(member)
     print(f"Total Akhir: Rp{total}")
-#
